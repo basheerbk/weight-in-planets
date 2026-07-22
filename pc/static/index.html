@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weight in Planet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="nebula" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="brand-block">
+      <p class="eyebrow">Live scale · USB serial</p>
+      <h1 class="brand">Weight in Planet</h1>
+    </div>
+    <div class="controls">
+      <label class="field">
+        <span>Port</span>
+        <select id="portSelect"></select>
+      </label>
+      <button type="button" id="refreshPorts" class="ghost">Refresh</button>
+      <button type="button" id="connectBtn" class="primary">Connect</button>
+      <button type="button" id="tareBtn" class="ghost" disabled>Tare</button>
+      <span id="status" class="status offline">Offline</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="hero-visual">
+        <img src="/static/planets/earth.png" alt="Earth" class="hero-planet" id="earthImg" />
+        <div class="orbit" aria-hidden="true"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="hero-label">Your weight on Earth</p>
+        <p class="hero-weight" id="earthWeight">—</p>
+        <p class="hero-hint" id="hint">Connect the ESP8266, then step on the scale.</p>
+      </div>
+    </section>
+
+    <section class="worlds" aria-label="Weight on other worlds">
+      <div class="section-head">
+        <h2>Across the solar system</h2>
+        <p>Same mass. Different gravity.</p>
+      </div>
+      <div class="grid" id="worldGrid"></div>
+    </section>
+  </main>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

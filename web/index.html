@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weight in Planet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="nebula" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="top">
+      <div class="brand-block">
+        <h1 class="brand">Weight in Planet</h1>
+        <p class="hint" id="hint">Chrome/Edge · plug in ESP8266 · connect</p>
+      </div>
+
+      <div class="live">
+        <p class="live-label">Earth</p>
+        <p class="live-weight" id="earthWeight">—</p>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="connectBtn" class="primary">Connect</button>
+        <button type="button" id="tareBtn" class="ghost" disabled>Tare</button>
+        <button type="button" id="calBtn" class="ghost" disabled>Calibrate</button>
+        <span id="status" class="status offline">Offline</span>
+      </div>
+    </header>
+
+    <main class="worlds" aria-label="Weight on other worlds">
+      <div class="grid" id="worldGrid"></div>
+    </main>
+  </div>
+
+  <div class="modal" id="calModal" hidden>
+    <div class="modal-card" role="dialog" aria-labelledby="calTitle">
+      <h2 id="calTitle">Fix calibration</h2>
+      <p class="modal-step" id="calStepText">
+        Stand still on the scale (or leave a known object on it). Enter your <strong>real</strong> weight in kg.
+      </p>
+      <label class="modal-field" id="calGramsWrap">
+        <span>Real weight (kg)</span>
+        <input type="number" id="calKg" min="0.1" step="0.1" placeholder="e.g. 75" />
+      </label>
+      <p class="modal-hint">Example: scale shows 650 kg, you are 75 → type <strong>75</strong></p>
+      <p class="modal-msg" id="calMsg"></p>
+      <div class="modal-actions">
+        <button type="button" id="calCancel" class="ghost">Cancel</button>
+        <button type="button" id="calNext" class="primary">Set to this weight</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
